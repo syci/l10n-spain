@@ -1,0 +1,102 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_es_vat_book_sii
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 10:00+0000\n"
+"PO-Revision-Date: 2026-11-27 10:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_es_vat_book_sii
+#: model:ir.model.fields,field_description:l10n_es_vat_book_sii.field_l10n_es_vat_book_line__sii_periodo_deduccion
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.vat_book_invoices_head_sii
+msgid "Deduction period"
+msgstr "Periodo de deducción"
+
+#. module: l10n_es_vat_book_sii
+#: model:ir.model.fields,field_description:l10n_es_vat_book_sii.field_l10n_es_vat_book_line__sii_ejercicio_deduccion
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.vat_book_invoices_head_sii
+msgid "Deduction year"
+msgstr "Ejercicio de deducción"
+
+#. module: l10n_es_vat_book_sii
+#: model:ir.model.fields,field_description:l10n_es_vat_book_sii.field_l10n_es_vat_book_line__sii_deducir_en_periodo_posterior
+msgid "Deduct in a later period"
+msgstr "Deducir en un periodo posterior"
+
+#. module: l10n_es_vat_book_sii
+#: model:ir.model.fields,field_description:l10n_es_vat_book_sii.field_l10n_es_vat_book__later_deduction_filter
+#: model:ir.model.fields,field_description:l10n_es_vat_book_sii.field_l10n_es_vat_book__later_deduction_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.view_l10n_es_vat_book_form_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Later deduction"
+msgstr "Deducción posterior"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Base"
+msgstr "Base"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Company Name"
+msgstr "Nombre empresa"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Fee"
+msgstr "Cuota"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Issue Date"
+msgstr "Fecha de emisión"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Number"
+msgstr "Número"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Period"
+msgstr "Periodo"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "VAT"
+msgstr "NIF"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Total IRPF"
+msgstr "Total IRPF"
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Total R.Eq."
+msgstr "Total R.Eq."
+
+#. module: l10n_es_vat_book_sii
+#: model_terms:ir.ui.view,arch_db:l10n_es_vat_book_sii.report_vat_book_invoices_received_document_sii
+msgid "Year"
+msgstr "Ejercicio"
