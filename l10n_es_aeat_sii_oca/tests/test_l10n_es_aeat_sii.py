@@ -690,6 +690,37 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         with self.assertRaises(exceptions.UserError):
             in_invoice.write({"ref": "REF2"})
 
+    def test_purchase_liquidation_period_uses_accounting_date_unless_deferred(self):
+        invoice = self._create_invoice("in_invoice")
+        invoice.write(
+            {
+                "invoice_date": "2020-10-15",
+                "sii_account_registration_date": "2020-11-17",
+            }
+        )
+        payload = invoice._get_aeat_invoice_dict()
+        self.assertEqual(
+            payload["PeriodoLiquidacion"],
+            {"Ejercicio": 2020, "Periodo": "10"},
+        )
+        self.assertNotIn("ADeducirEnPeriodoPosterior", payload["FacturaRecibida"])
+        invoice.write(
+            {
+                "sii_deducir_en_periodo_posterior": True,
+                "sii_ejercicio_deduccion": "2020",
+                "sii_periodo_deduccion": "12",
+            }
+        )
+        payload = invoice._get_aeat_invoice_dict()
+        self.assertEqual(
+            payload["PeriodoLiquidacion"],
+            {"Ejercicio": 2020, "Periodo": "11"},
+        )
+        self.assertEqual(
+            payload["FacturaRecibida"]["PeriodoDeduccion"],
+            "12",
+        )
+
     def test_purchase_later_deduction_period(self):
         invoice = self._create_invoice("in_invoice")
         invoice.write(
@@ -745,7 +776,7 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         )
         self.assertEqual(
             invoice.sii_deduction_period_bounds["years"],
-            ["2020", "2021", "2022"],
+            ["2018", "2019", "2020", "2021", "2022"],
         )
         invoice.write(
             {
@@ -753,6 +784,10 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
                 "sii_ejercicio_deduccion": "2022",
                 "sii_periodo_deduccion": "01",
             }
+        )
+        self.assertEqual(
+            invoice.sii_deduction_period_bounds["years"],
+            ["2020", "2021", "2022"],
         )
         with self.assertRaises(exceptions.ValidationError):
             invoice.write(
@@ -766,6 +801,9 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
             {
                 "invoice_date": "2020-08-01",
                 "sii_account_registration_date": "2020-12-17",
+                "sii_deducir_en_periodo_posterior": True,
+                "sii_ejercicio_deduccion": "2021",
+                "sii_periodo_deduccion": "01",
             }
         )
         self.assertEqual(

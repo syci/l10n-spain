@@ -149,8 +149,10 @@ class AccountMove(models.Model):
     @api.depends(
         "move_type",
         "invoice_date",
+        "date",
         "company_id.sii_period",
         "sii_account_registration_date",
+        "sii_deducir_en_periodo_posterior",
         "aeat_state",
         "aeat_content_sent",
     )
@@ -369,6 +371,14 @@ class AccountMove(models.Model):
         return payload.get("PeriodoLiquidacion")
 
     def _get_sii_incoming_liquidation_period(self, cancel=False):
+        """PeriodoLiquidacion of a received invoice.
+
+        A cancellation, or a move that is no longer pending, reuses the
+        period already sent. A new send uses the accounting date, unless
+        the later-deduction mark is set: then the period is the accounting
+        registration date (FechaRegContable). Until the agency accepts the
+        invoice, that date is today. The accounting date is not written.
+        """
         self.ensure_one()
         if cancel or self.aeat_state in {
             "sent",
@@ -380,8 +390,16 @@ class AccountMove(models.Model):
             sent_period = self._get_sii_sent_period()
             if sent_period:
                 return sent_period["Ejercicio"], sent_period["Periodo"]
-        registration_date = fields.Date.to_date(self._get_account_registration_date())
-        return registration_date.year, self._get_sii_period_from_date(registration_date)
+        if self.sii_deducir_en_periodo_posterior:
+            registration_date = fields.Date.to_date(
+                self._get_account_registration_date()
+            )
+            return (
+                registration_date.year,
+                self._get_sii_period_from_date(registration_date),
+            )
+        fiscal_date = fields.Date.to_date(self._get_document_fiscal_date())
+        return fiscal_date.year, self._get_document_period()
 
     def _get_sii_deduction_period_values(self):
         """Later-deduction nodes follow the form, also on an A1.

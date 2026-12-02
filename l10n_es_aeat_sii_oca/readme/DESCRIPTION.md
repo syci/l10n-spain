@@ -11,7 +11,8 @@ Cualquier rectificativa de compra puede marcar el indicador. Si la
 factura origen tiene deducción posterior y ese periodo sigue siendo
 posterior al de liquidación de la rectificativa, esta lo copia.
 
-El periodo de liquidación de una compra nueva sale de la fecha de
+El periodo de liquidación de una compra nueva sale de la fecha contable
+si el indicador no está marcado. Con el indicador, sale de la fecha de
 registro contable (`FechaRegContable`). Hasta que la AEAT acepta el
 envío, esa fecha es la del día. Si la factura ya no está pendiente de
 envío (modificación A1), si el estado es enviada con errores o si se
